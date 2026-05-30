@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 64" width="72" height="64">
+  <!-- Arrow 1 (left) -->
+  <polygon points="8,28 14,28 14,12 22,12 22,28 28,28 18,48" fill="#333333"/>
+  <!-- Arrow 2 (center) -->
+  <polygon points="26,28 32,28 32,12 40,12 40,28 46,28 36,48" fill="#333333"/>
+  <!-- Arrow 3 (right) -->
+  <polygon points="44,28 50,28 50,12 58,12 58,28 64,28 54,48" fill="#333333"/>
+</svg>
