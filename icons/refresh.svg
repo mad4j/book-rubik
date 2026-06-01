@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <g fill="#44454d">
+    <!-- Ring arc: clockwise 270° from top (12 o'clock) to left (9 o'clock), outer R=26 inner R=18 -->
+    <path d="M32 6A26 26 0 1 1 6 32L14 32A18 18 0 1 0 32 14Z"/>
+    <!-- Arrowhead (same pentagon style as other icons) at left (9 o'clock), pointing up -->
+    <path d="M10 17.4C11.2 17.4 12.4 18 13.1 19.1L18 26.7C19.5 29 17.9 32 15.2 32H4.8C2.1 32 0.5 29 2 26.7L6.9 19.1C7.6 18 8.8 17.4 10 17.4Z"/>
+  </g>
+</svg>
