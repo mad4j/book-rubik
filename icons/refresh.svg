@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <g fill="#44454d">
-    <!-- Refresh circular arrow (Material Icons style, scaled from 24x24 to 64x64) -->
-    <path d="M47.07 16.93C43.2 13.07 37.89 10.67 32 10.67c-11.79 0-21.31 9.55-21.31 21.33s9.52 21.33 21.31 21.33c9.95 0 18.24-6.8 20.61-16h-5.55c-2.19 6.21-8.11 10.67-15.07 10.67c-8.83 0-16-7.17-16-16s7.17-16 16-16c4.43 0 8.37 1.84 11.25 4.75L34.67 29.33h18.67V10.67l-6.27 6.27z"/>
+    <!-- Ring arc: clockwise 270° from top (12 o'clock) to left (9 o'clock), outer R=26 inner R=18 -->
+    <path d="M32 6A26 26 0 1 1 6 32L14 32A18 18 0 1 0 32 14Z"/>
+    <!-- Arrowhead (same pentagon style as other icons) at left (9 o'clock), pointing up -->
+    <path d="M10 17.4C11.2 17.4 12.4 18 13.1 19.1L18 26.7C19.5 29 17.9 32 15.2 32H4.8C2.1 32 0.5 29 2 26.7L6.9 19.1C7.6 18 8.8 17.4 10 17.4Z"/>
   </g>
 </svg>
