@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <g fill="#44454d">
+    <!-- Outer ring arc: clockwise 45° from top (12 o'clock), R_out=26 R_in=22 -->
+    <path d="M32 6 A26 26 0 0 1 50.38 13.62 L47.56 16.44 A22 22 0 0 0 32 10 Z"/>
+    <!-- Arrowhead for outer ring at 45°, pointing clockwise (lower-right) -->
+    <path d="M53.21 16.44 L48.97 15.03 L51.80 12.20 Z"/>
+    <!-- Middle ring arc: clockwise 45° from top, R_out=19 R_in=15 -->
+    <path d="M32 13 A19 19 0 0 1 45.44 18.57 L42.61 21.39 A15 15 0 0 0 32 17 Z"/>
+    <!-- Arrowhead for middle ring at 45°, pointing clockwise -->
+    <path d="M48.26 21.39 L44.02 19.98 L46.85 17.15 Z"/>
+    <!-- Inner ring arc: clockwise 45° from top, R_out=12 R_in=8 -->
+    <path d="M32 20 A12 12 0 0 1 40.49 23.51 L37.66 26.34 A8 8 0 0 0 32 24 Z"/>
+    <!-- Arrowhead for inner ring at 45°, pointing clockwise -->
+    <path d="M43.31 26.34 L39.07 24.93 L41.90 22.10 Z"/>
+  </g>
+</svg>
