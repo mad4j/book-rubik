@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1302" height="1980" viewBox="0 0 1302 1980">
+  <style>
+    .title,
+    .label,
+    .body {
+      fill: #1e1e1e;
+      font-family: "Comic Sans MS", "Segoe Print", "Bradley Hand", "Marker Felt", cursive;
+      font-weight: 400;
+    }
+
+    .title {
+      font-size: 94px;
+    }
+
+    .label {
+      font-size: 72px;
+      text-anchor: middle;
+    }
+
+    .body {
+      font-size: 56px;
+    }
+  </style>
+
+  <rect width="1302" height="1980" fill="#ffffff"/>
+
+  <text class="title" x="28" y="96">Notazione Essenziale</text>
+
+  <image href="icons/notation-R.svg" x="48" y="172" width="170" height="170"/>
+  <text class="label" x="133" y="392">R</text>
+
+  <image href="icons/notation-M.svg" x="356" y="172" width="170" height="170"/>
+  <text class="label" x="441" y="392">M</text>
+
+  <image href="icons/notation-L.svg" x="662" y="172" width="170" height="170"/>
+  <text class="label" x="747" y="392">L</text>
+
+  <line x1="930" y1="176" x2="930" y2="1060" stroke="#222222" stroke-width="4" stroke-dasharray="18 22"/>
+
+  <image href="icons/notation-R2.svg" x="1028" y="172" width="170" height="170"/>
+  <text class="label" x="1113" y="392">R2</text>
+
+  <image href="icons/notation-U.svg" x="48" y="482" width="170" height="170"/>
+  <text class="label" x="133" y="702">U</text>
+
+  <image href="icons/notation-F.svg" x="356" y="482" width="170" height="170"/>
+  <text class="label" x="441" y="702">F</text>
+
+  <image href="icons/notation-D.svg" x="662" y="482" width="170" height="170"/>
+  <text class="label" x="747" y="702">D</text>
+
+  <image href="icons/notation-F'.svg" x="1028" y="482" width="170" height="170"/>
+  <text class="label" x="1113" y="702">F'</text>
+
+  <image href="icons/notation-x.svg" x="356" y="820" width="170" height="170"/>
+  <text class="label" x="441" y="1040">x</text>
+
+  <image href="icons/notation-Uw.svg" x="1028" y="820" width="170" height="170"/>
+  <text class="label" x="1113" y="1040">Uw</text>
+
+  <text class="body" x="28" y="1238">
+    <tspan x="28" dy="0">La rotazione di un singolo strato viene indicata</tspan>
+    <tspan x="28" dy="72">con una lettera maiuscola (Right, Middle, Left,</tspan>
+    <tspan x="28" dy="72">Upper, Front, Down).</tspan>
+  </text>
+
+  <text class="body" x="28" y="1514">
+    <tspan x="28" dy="0">La rotazione di tutto il cubo viene indicata con</tspan>
+    <tspan x="28" dy="72">la lettera dell'asse di rotazione (x, y, z).</tspan>
+  </text>
+
+  <text class="body" x="28" y="1736">
+    <tspan x="28" dy="0">Modificatori:</tspan>
+    <tspan x="28" dy="82">1. Un "'" indica la rotazione in senso inverso.</tspan>
+    <tspan x="28" dy="82">2. Un "2" indica la doppia ripetizione della rotazione.</tspan>
+    <tspan x="28" dy="82">3. Una "w" indica la rotazione di due strati adiacenti.</tspan>
+  </text>
+</svg>
