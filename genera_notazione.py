@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent
 ICONS = ROOT / "icons"
 OUTPUT = ROOT / "notation-icons.webp"
+TITLE = "Rubik's Cube Notation"
 FOOTER = "daniele.olmisani@gmail.com"
 
 # Same move order as notation.webp
@@ -25,6 +26,7 @@ CELL_WIDTH, CELL_HEIGHT = 162, 180
 ICON_SIZE = 112
 MARGIN = 16
 GROUP_GAP = 32
+TITLE_HEIGHT = 80
 FOOTER_HEIGHT = 56
 
 
@@ -50,16 +52,26 @@ def main():
     width = 2 * MARGIN + columns * CELL_WIDTH
     height = (
         2 * MARGIN
+        + TITLE_HEIGHT
         + rows * CELL_HEIGHT
         + (len(GROUPS) - 1) * GROUP_GAP
         + FOOTER_HEIGHT
     )
     image = Image.new("RGB", (width, height), "white")
     draw = ImageDraw.Draw(image)
+    title_font = ImageFont.load_default(size=44)
     label_font = ImageFont.load_default(size=28)
     footer_font = ImageFont.load_default(size=22)
 
-    top = MARGIN
+    draw.text(
+        (width // 2, MARGIN + TITLE_HEIGHT // 2),
+        TITLE,
+        fill="black",
+        font=title_font,
+        anchor="mm",
+    )
+
+    top = MARGIN + TITLE_HEIGHT
     for group in GROUPS:
         for suffix in SUFFIXES:
             for column, move in enumerate(group):
