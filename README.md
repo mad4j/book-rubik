@@ -5,6 +5,14 @@ Resolve Rubik cube under 60s
 https://cube.rider.biz/visualcube.php
 
 
+## Move icons
+
+Regenerate the SVG files in `icons/` (no dependencies):
+
+```sh
+python3 genera_icone.py
+```
+
 ## Notation image
 
 Generate `notation-icons.webp` from the icons in `icons/` (requires the Cairo system library):
