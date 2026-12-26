@@ -1,6 +1,8 @@
 # book-rubik
 Resolve Rubik cube under 60s
 
+Guida per principianti in italiano: [GUIDA.md](GUIDA.md).
+
 
 https://cube.rider.biz/visualcube.php
 
