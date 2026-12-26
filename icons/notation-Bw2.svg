@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <g fill="#44454d">
+    <!-- Face layer and middle layer -->
+    <path d="M32 12A20 20 0 0 1 52 32" fill="none" stroke="#44454d" stroke-width="8" stroke-linecap="round"/>
+    <path d="M50 6C51.2 6 52.4 6.6 53.1 7.7L58 15.3C59.5 17.6 57.9 20.6 55.2 20.6H44.8C42.1 20.6 40.5 17.6 42 15.3L46.9 7.7C47.6 6.6 48.8 6 50 6Z" transform="translate(-18 -0.6) rotate(-90 50 13.3)"/>
+    <path d="M50 6C51.2 6 52.4 6.6 53.1 7.7L58 15.3C59.5 17.6 57.9 20.6 55.2 20.6H44.8C42.1 20.6 40.5 17.6 42 15.3L46.9 7.7C47.6 6.6 48.8 6 50 6Z" transform="translate(-28 -0.6) rotate(-90 50 13.3)"/>
+    <g transform="translate(-12 12)">
+      <path d="M32 12A20 20 0 0 1 52 32" fill="none" stroke="#44454d" stroke-width="8" stroke-linecap="round"/>
+      <path d="M50 6C51.2 6 52.4 6.6 53.1 7.7L58 15.3C59.5 17.6 57.9 20.6 55.2 20.6H44.8C42.1 20.6 40.5 17.6 42 15.3L46.9 7.7C47.6 6.6 48.8 6 50 6Z" transform="translate(-18 -0.6) rotate(-90 50 13.3)"/>
+      <path d="M50 6C51.2 6 52.4 6.6 53.1 7.7L58 15.3C59.5 17.6 57.9 20.6 55.2 20.6H44.8C42.1 20.6 40.5 17.6 42 15.3L46.9 7.7C47.6 6.6 48.8 6 50 6Z" transform="translate(-28 -0.6) rotate(-90 50 13.3)"/>
+    </g>
+    <circle cx="20" cy="44" r="4.4"/>
+  </g>
+</svg>
