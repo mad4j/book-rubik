@@ -12,6 +12,7 @@ from pathlib import Path
 
 DIAGRAMS = Path(__file__).resolve().parent / "diagrams"
 SIZE = 150
+VISUALCUBE = "https://cube.rider.biz/visualcube.php"
 BODY = "#000"
 COLORS = {
     "y": "#fefe00",
@@ -260,11 +261,33 @@ def diagram(name):
     )
 
 
+def visualcube_url(name):
+    """Return the VisualCube URL equivalent to a diagram."""
+    view, facelets = CUBES[name]
+    fc = facelets.replace(" ", "").ljust(54, "d")
+    url = f"{VISUALCUBE}?fmt=svg&size={SIZE}&bg=t&fc={fc}"
+    if view == "plan":
+        url += "&view=plan"
+    if name in ARROWS:
+        arrows = []
+        for path in ARROWS[name][1]:
+            if path is CLOCKWISE:
+                # VisualCube curves an arrow towards a third facelet
+                arrows.append("F3F5F1")
+            else:
+                ends = [int(row) * 3 + int(col) for col, row in (path[0], path[-1])]
+                arrows.append("F{}F{}".format(*ends))
+        url += "&arw=" + ",".join(arrows)
+    return url
+
+
 def main():
     DIAGRAMS.mkdir(exist_ok=True)
     for name in CUBES:
         (DIAGRAMS / f"{name}.svg").write_text(diagram(name), encoding="utf-8")
-    print(f"Written {len(CUBES)} diagrams to {DIAGRAMS}")
+    urls = "".join(f"{name}.svg {visualcube_url(name)}\n" for name in CUBES)
+    (DIAGRAMS / "urls.txt").write_text(urls, encoding="utf-8")
+    print(f"Written {len(CUBES)} diagrams and urls.txt to {DIAGRAMS}")
 
 
 if __name__ == "__main__":

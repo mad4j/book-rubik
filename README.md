@@ -15,6 +15,8 @@ Regenerate the SVG files in `diagrams/` used by the guide (no dependencies):
 python3 genera_diagrammi.py
 ```
 
+The script also writes `diagrams/urls.txt`, with the equivalent [VisualCube](https://cube.rider.biz/visualcube.php) URL of each diagram. The SVG files are drawn locally, not downloaded from those URLs; arrows may look slightly different (`mossa-F` is a shorter curve, `mossa-U2` has a single head).
+
 ## Move icons
 
 Regenerate the SVG files in `icons/` (no dependencies):
