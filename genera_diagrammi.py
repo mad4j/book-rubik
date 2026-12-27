@@ -4,11 +4,14 @@
 A cube is described by 54 facelets in URFDLB order, one letter per colour
 (d marks the irrelevant ones). The "3d" view shows the U, F and R faces, the
 "plan" view shows U from above with the top row of each side around it.
-The move diagrams colour only the moving layers and add arrows.
+The move diagrams colour only the moving layers and add arrows. The notation
+diagrams use the greys of the move icons: dark moving layers, light still ones.
 """
 
 from math import cos, radians, sin
 from pathlib import Path
+
+from genera_icone import MOVING, STILL
 
 DIAGRAMS = Path(__file__).resolve().parent / "diagrams"
 SIZE = 150
@@ -22,6 +25,8 @@ COLORS = {
     "b": "#0000f2",
     "g": "#00d800",
     "d": "#404040",
+    "m": MOVING,
+    "s": STILL,
 }
 
 # name: (view, facelets of U, R, F, D, L, B)
@@ -136,6 +141,34 @@ ARROWS = {
     "mossa-U2": (2, [row_left(0.5)]),
 }
 
+# move: (facelets of U, R, F, arrow as two (face, points) stretches along the layer)
+NOTATION = {
+    "U": (
+        "mmmmmmmmm mmmssssss mmmssssss",
+        (("R", [(2.4, 0.5), (0, 0.5)]), ("F", [(3, 0.5), (0.4, 0.5)])),
+    ),
+    "D": (
+        "sssssssss ssssssmmm ssssssmmm",
+        (("F", [(0.6, 2.5), (3, 2.5)]), ("R", [(0, 2.5), (2.6, 2.5)])),
+    ),
+    "R": (
+        "ssmssmssm mmmmmmmmm ssmssmssm",
+        (("F", [(2.5, 2.4), (2.5, 0)]), ("U", [(2.5, 3), (2.5, 0.4)])),
+    ),
+    "L": (
+        "mssmssmss sssssssss mssmssmss",
+        (("U", [(0.5, 0.6), (0.5, 3)]), ("F", [(0.5, 0), (0.5, 2.6)])),
+    ),
+    "F": (
+        "ssssssmmm mssmssmss mmmmmmmmm",
+        (("U", [(0.6, 2.5), (3, 2.5)]), ("R", [(0.5, 0), (0.5, 2.6)])),
+    ),
+    "B": (
+        "mmmssssss ssmssmssm sssssssss",
+        (("R", [(2.5, 2.4), (2.5, 0)]), ("U", [(3, 0.5), (0.4, 0.5)])),
+    ),
+}
+
 # Visible faces: (top left corner, rightward step, downward step)
 FACES = {
     "U": ((-1.5, 1.5, -1.5), (1, 0, 0), (0, 0, 1)),
@@ -173,8 +206,11 @@ def quad(face, u0, v0, u1, v1):
     return on_face(face, ((u0, v0), (u1, v0), (u1, v1), (u0, v1)))
 
 
-def arrow(points, heads):
-    """Draw a path on the F face ending with one or two chevrons."""
+def arrow(points, heads, face="F", lead=(), color="#000"):
+    """Draw a path on a face ending with one or two chevrons.
+
+    The projected points in lead, usually on another face, start the path.
+    """
     (ax, ay), (bx, by) = points[-2:]
     length = ((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5
     dx, dy = (bx - ax) / length, (by - ay) / length
@@ -187,21 +223,23 @@ def arrow(points, heads):
         ]
         lines.append([arms[0], (x, y), arms[1]])
     path = ""
-    for line in lines:
-        coords = [f"{x:.3f} {y:.3f}" for x, y in on_face(FACES["F"], line)]
-        path += "M" + "L".join(coords)
+    for index, line in enumerate(lines):
+        projected = on_face(FACES[face], line)
+        if index == 0:
+            projected = [*lead, *projected]
+        path += "M" + "L".join(f"{x:.3f} {y:.3f}" for x, y in projected)
     # A white halo keeps the arrow visible on every colour
     return "".join(
         f'  <path d="{path}" fill="none" stroke="{color}" stroke-width="{width}" '
         'stroke-linecap="round" stroke-linejoin="round"/>\n'
-        for color, width in (("#fff", 0.3), ("#000", 0.16))
+        for color, width in (("#fff", 0.3), (color, 0.16))
     )
 
 
-def view_3d(faces):
+def view_3d(faces, frame=BODY):
     body = ""
     for name, face in FACES.items():
-        body += polygon(quad(face, 0, 0, 3, 3), BODY)
+        body += polygon(quad(face, 0, 0, 3, 3), frame)
         for index, letter in enumerate(faces[name]):
             row, col = divmod(index, 3)
             sticker = quad(face, col + 0.07, row + 0.07, col + 0.93, row + 0.93)
@@ -253,6 +291,18 @@ def diagram(name):
     if name in ARROWS:
         heads, paths = ARROWS[name]
         body += "".join(arrow(path, heads) for path in paths)
+    return svg(box, body)
+
+
+def notation_diagram(move):
+    facelets, ((first, start), (last, end)) = NOTATION[move]
+    box, body = view_3d(dict(zip("URF", facelets.split())), frame="#fff")
+    lead = on_face(FACES[first], start)
+    body += arrow(end, 1, face=last, lead=lead, color=MOVING)
+    return svg(box, body)
+
+
+def svg(box, body):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" '
         f'width="{SIZE}" height="{SIZE}">\n'
@@ -287,7 +337,10 @@ def main():
         (DIAGRAMS / f"{name}.svg").write_text(diagram(name), encoding="utf-8")
     urls = "".join(f"{name}.svg {visualcube_url(name)}\n" for name in CUBES)
     (DIAGRAMS / "urls.txt").write_text(urls, encoding="utf-8")
-    print(f"Written {len(CUBES)} diagrams and urls.txt to {DIAGRAMS}")
+    for move in NOTATION:
+        path = DIAGRAMS / f"notazione-{move}.svg"
+        path.write_text(notation_diagram(move), encoding="utf-8")
+    print(f"Written {len(CUBES) + len(NOTATION)} diagrams and urls.txt to {DIAGRAMS}")
 
 
 if __name__ == "__main__":

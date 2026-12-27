@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Compose the icons in icons/ into a single image in the style of notation.webp."""
+"""Compose the icons in icons/ into a single image in the style of notation.webp.
+
+A first row of cube diagrams from diagrams/ illustrates the moves below it.
+"""
 
 from io import BytesIO
 from pathlib import Path
@@ -9,6 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent
 ICONS = ROOT / "icons"
+DIAGRAMS = ROOT / "diagrams"
 OUTPUT = ROOT / "notation-icons.webp"
 TITLE = "Rubik's Cube Notation"
 FOOTER = "daniele.olmisani@gmail.com"
@@ -24,6 +28,8 @@ SUFFIXES = ["", "'", "2"]
 
 CELL_WIDTH, CELL_HEIGHT = 162, 180
 ICON_SIZE = 112
+CUBE_SIZE = 148
+CUBE_ROW_HEIGHT = CUBE_SIZE + 16
 MARGIN = 16
 GROUP_GAP = 32
 TITLE_HEIGHT = 80
@@ -37,12 +43,8 @@ def label(move, suffix):
     return move + suffix
 
 
-def render_icon(name):
-    png = cairosvg.svg2png(
-        url=str(ICONS / f"notation-{name}.svg"),
-        output_width=ICON_SIZE,
-        output_height=ICON_SIZE,
-    )
+def render(path, size):
+    png = cairosvg.svg2png(url=str(path), output_width=size, output_height=size)
     return Image.open(BytesIO(png)).convert("RGBA")
 
 
@@ -53,6 +55,7 @@ def main():
     height = (
         2 * MARGIN
         + TITLE_HEIGHT
+        + CUBE_ROW_HEIGHT
         + rows * CELL_HEIGHT
         + (len(GROUPS) - 1) * GROUP_GAP
         + FOOTER_HEIGHT
@@ -72,11 +75,17 @@ def main():
     )
 
     top = MARGIN + TITLE_HEIGHT
+    for column, move in enumerate(GROUPS[0]):
+        center = MARGIN + column * CELL_WIDTH + CELL_WIDTH // 2
+        cube = render(DIAGRAMS / f"notazione-{move}.svg", CUBE_SIZE)
+        image.paste(cube, (center - CUBE_SIZE // 2, top), cube)
+    top += CUBE_ROW_HEIGHT
+
     for group in GROUPS:
         for suffix in SUFFIXES:
             for column, move in enumerate(group):
                 center = MARGIN + column * CELL_WIDTH + CELL_WIDTH // 2
-                icon = render_icon(move + suffix)
+                icon = render(ICONS / f"notation-{move}{suffix}.svg", ICON_SIZE)
                 image.paste(icon, (center - ICON_SIZE // 2, top + 8), icon)
                 draw.text(
                     (center, top + ICON_SIZE + 36),
