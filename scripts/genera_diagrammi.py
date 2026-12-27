@@ -13,7 +13,7 @@ from pathlib import Path
 
 from genera_icone import MOVING, STILL
 
-DIAGRAMS = Path(__file__).resolve().parent / "diagrams"
+DIAGRAMS = Path(__file__).resolve().parent.parent / "diagrams"
 SIZE = 150
 VISUALCUBE = "https://cube.rider.biz/visualcube.php"
 BODY = "#000"

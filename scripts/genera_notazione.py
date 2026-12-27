@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Compose the icons in icons/ into a single image in the style of notation.webp.
+"""Compose the icons in icons/ into a single image in the style of
+terze-parti/notation.webp.
 
 A first row of cube diagrams from diagrams/ illustrates the moves below it.
 """
@@ -10,14 +11,14 @@ from pathlib import Path
 import cairosvg
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 ICONS = ROOT / "icons"
 DIAGRAMS = ROOT / "diagrams"
-OUTPUT = ROOT / "notation-icons.webp"
+OUTPUT = ROOT / "docs" / "notation-icons.webp"  # served by GitHub Pages
 TITLE = "Rubik's Cube Notation"
 FOOTER = "daniele.olmisani@gmail.com"
 
-# Same move order as notation.webp
+# Same move order as terze-parti/notation.webp
 GROUPS = [
     ["U", "D", "R", "L", "F", "B"],
     ["Uw", "Dw", "Rw", "Lw", "Fw", "Bw"],

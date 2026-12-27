@@ -7,7 +7,7 @@ layers, grey tracks the still ones.
 
 from pathlib import Path
 
-ICONS = Path(__file__).resolve().parent / "icons"
+ICONS = Path(__file__).resolve().parent.parent / "icons"
 MOVING = "#44454d"
 STILL = "#d4d5da"
 HEAD = 6  # size of the arrowhead
