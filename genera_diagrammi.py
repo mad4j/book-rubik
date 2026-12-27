@@ -4,6 +4,7 @@
 A cube is described by 54 facelets in URFDLB order, one letter per colour
 (d marks the irrelevant ones). The "3d" view shows the U, F and R faces, the
 "plan" view shows U from above with the top row of each side around it.
+The move diagrams colour only the moving layers and add arrows.
 """
 
 from math import cos, radians, sin
@@ -98,6 +99,42 @@ CUBES = {
     ),
 }
 
+# Facelets of U, R, F only: the other faces are not visible in the 3d view
+MOVE_CUBES = {
+    "mossa-U": "yyyyyyyyy rrrdddddd bbbdddddd",
+    "mossa-D": "ddddddddd ddddddrrr ddddddbbb",
+    "mossa-R": "ddyddyddy rrrrrrrrr ddbddbddb",
+    "mossa-L": "yddyddydd ddddddddd bddbddbdd",
+    "mossa-F": "ddddddyyy rddrddrdd bbbbbbbbb",
+    "mossa-y": "yyyyyyyyy rrrrrrrrr bbbbbbbbb",
+    "mossa-R'": "ddyddyddy rrrrrrrrr ddbddbddb",
+    "mossa-U2": "yyyyyyyyy rrrdddddd bbbdddddd",
+}
+CUBES.update({name: ("3d", facelets) for name, facelets in MOVE_CUBES.items()})
+
+
+def row_left(v):
+    return [(2.7, v), (0.3, v)]
+
+
+# Clockwise turn seen from the front, as (column, row) points of the F face
+CLOCKWISE = [
+    (1.5 + 0.9 * cos(radians(a)), 1.5 + 0.9 * sin(radians(a)))
+    for a in range(150, 421, 10)
+]
+
+# name: (arrowheads, paths on the F face)
+ARROWS = {
+    "mossa-U": (1, [row_left(0.5)]),
+    "mossa-D": (1, [[(0.3, 2.5), (2.7, 2.5)]]),
+    "mossa-R": (1, [[(2.5, 2.7), (2.5, 0.3)]]),
+    "mossa-L": (1, [[(0.5, 0.3), (0.5, 2.7)]]),
+    "mossa-F": (1, [CLOCKWISE]),
+    "mossa-y": (1, [row_left(0.5), row_left(1.5), row_left(2.5)]),
+    "mossa-R'": (1, [[(2.5, 0.3), (2.5, 2.7)]]),
+    "mossa-U2": (2, [row_left(0.5)]),
+}
+
 # Visible faces: (top left corner, rightward step, downward step)
 FACES = {
     "U": ((-1.5, 1.5, -1.5), (1, 0, 0), (0, 0, 1)),
@@ -121,21 +158,52 @@ def polygon(points, color):
     return f'  <polygon points="{coords}" fill="{color}"/>\n'
 
 
-def quad(corner, right, down, u0, v0, u1, v1):
-    """Project the rectangle (u0, v0)-(u1, v1) of a face."""
+def on_face(face, points):
+    """Project (column, row) points of a face."""
+    corner, right, down = face
     return [
         project(tuple(c + u * r + v * d for c, r, d in zip(corner, right, down)))
-        for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))
+        for u, v in points
     ]
+
+
+def quad(face, u0, v0, u1, v1):
+    """Project the rectangle (u0, v0)-(u1, v1) of a face."""
+    return on_face(face, ((u0, v0), (u1, v0), (u1, v1), (u0, v1)))
+
+
+def arrow(points, heads):
+    """Draw a path on the F face ending with one or two chevrons."""
+    (ax, ay), (bx, by) = points[-2:]
+    length = ((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5
+    dx, dy = (bx - ax) / length, (by - ay) / length
+    lines = [points]
+    for index in range(heads):
+        x, y = bx - dx * 0.5 * index, by - dy * 0.5 * index
+        arms = [
+            (x + 0.35 * (-dx - side * dy), y + 0.35 * (-dy + side * dx))
+            for side in (1, -1)
+        ]
+        lines.append([arms[0], (x, y), arms[1]])
+    path = ""
+    for line in lines:
+        coords = [f"{x:.3f} {y:.3f}" for x, y in on_face(FACES["F"], line)]
+        path += "M" + "L".join(coords)
+    # A white halo keeps the arrow visible on every colour
+    return "".join(
+        f'  <path d="{path}" fill="none" stroke="{color}" stroke-width="{width}" '
+        'stroke-linecap="round" stroke-linejoin="round"/>\n'
+        for color, width in (("#fff", 0.3), ("#000", 0.16))
+    )
 
 
 def view_3d(faces):
     body = ""
     for name, face in FACES.items():
-        body += polygon(quad(*face, 0, 0, 3, 3), BODY)
+        body += polygon(quad(face, 0, 0, 3, 3), BODY)
         for index, letter in enumerate(faces[name]):
             row, col = divmod(index, 3)
-            sticker = quad(*face, col + 0.07, row + 0.07, col + 0.93, row + 0.93)
+            sticker = quad(face, col + 0.07, row + 0.07, col + 0.93, row + 0.93)
             body += polygon(sticker, COLORS[letter])
     return "-2.6 -2.6 5.2 5.2", body
 
@@ -181,6 +249,9 @@ def diagram(name):
     view, facelets = CUBES[name]
     faces = dict(zip("URFDLB", facelets.split()))
     box, body = {"3d": view_3d, "plan": view_plan}[view](faces)
+    if name in ARROWS:
+        heads, paths = ARROWS[name]
+        body += "".join(arrow(path, heads) for path in paths)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" '
         f'width="{SIZE}" height="{SIZE}">\n'

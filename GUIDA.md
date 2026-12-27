@@ -8,15 +8,19 @@ secondo strato e infine la faccia **gialla**.
 Ogni lettera indica la faccia da ruotare di un quarto di giro in senso orario,
 guardando quella faccia:
 
-| ![U](icons/notation-U.svg) | ![D](icons/notation-D.svg) | ![R](icons/notation-R.svg) | ![L](icons/notation-L.svg) | ![F](icons/notation-F.svg) | ![y](icons/notation-y.svg) |
+| ![Mossa U: lo strato superiore gira verso sinistra](diagrams/mossa-U.svg) | ![Mossa D: lo strato inferiore gira verso destra](diagrams/mossa-D.svg) | ![Mossa R: lo strato destro sale](diagrams/mossa-R.svg) | ![Mossa L: lo strato sinistro scende](diagrams/mossa-L.svg) | ![Mossa F: la faccia frontale gira in senso orario](diagrams/mossa-F.svg) | ![Rotazione y: tutto il cubo gira verso sinistra](diagrams/mossa-y.svg) |
 |:-:|:-:|:-:|:-:|:-:|:-:|
+| ![U](icons/notation-U.svg) | ![D](icons/notation-D.svg) | ![R](icons/notation-R.svg) | ![L](icons/notation-L.svg) | ![F](icons/notation-F.svg) | ![y](icons/notation-y.svg) |
 | **U** sopra | **D** sotto | **R** destra | **L** sinistra | **F** fronte | **y** tutto il cubo |
 
-Nelle icone le frecce scure indicano gli strati che si muovono. Un apice (`R'`)
-inverte il verso, un `2` (`U2`) significa mezzo giro:
+Nei cubi qui sopra sono colorati solo i pezzi visibili che si muovono e la
+freccia indica dove vanno. Nelle icone le frecce scure indicano gli strati che si
+muovono. Un apice (`R'`) inverte il verso, un `2` (`U2`) significa mezzo giro
+(doppia punta):
 
-| ![R'](icons/notation-R'.svg) | ![U2](icons/notation-U2.svg) |
+| ![Mossa R': lo strato destro scende](diagrams/mossa-R'.svg) | ![Mossa U2: mezzo giro dello strato superiore](diagrams/mossa-U2.svg) |
 |:-:|:-:|
+| ![R'](icons/notation-R'.svg) | ![U2](icons/notation-U2.svg) |
 | **R'** | **U2** |
 
 I **centri** non si spostano mai: decidono il colore di ogni faccia. Un *bordo*
