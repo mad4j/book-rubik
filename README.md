@@ -7,6 +7,14 @@ Guida per principianti in italiano: [GUIDA.md](GUIDA.md).
 https://cube.rider.biz/visualcube.php
 
 
+## Cube diagrams
+
+Regenerate the SVG files in `diagrams/` used by the guide (no dependencies):
+
+```sh
+python3 genera_diagrammi.py
+```
+
 ## Move icons
 
 Regenerate the SVG files in `icons/` (no dependencies):

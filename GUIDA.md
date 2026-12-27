@@ -22,10 +22,8 @@ inverte il verso, un `2` (`U2`) significa mezzo giro:
 I **centri** non si spostano mai: decidono il colore di ogni faccia. Un *bordo*
 ha due colori, un *angolo* ne ha tre.
 
-Nelle figure del cubo (generate con
-[VisualCube](https://cube.rider.biz/visualcube.php)) il grigio scuro indica ciò
-che in quel momento non conta. Salvo diversa indicazione il giallo è sopra, il
-blu davanti e il rosso a destra.
+Nelle figure del cubo il grigio scuro indica ciò che in quel momento non conta.
+Salvo diversa indicazione il giallo è sopra, il blu davanti e il rosso a destra.
 
 ---
 
@@ -37,14 +35,14 @@ laterale.
 
 Obiettivo (nella figura il cubo è capovolto per mostrare il bianco):
 
-![Croce bianca completata](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&fc=dwdwwwdwddrddrdddddgddgddddddddydddddoddodddddbddbdddd)
+![Croce bianca completata](diagrams/croce-bianca.svg)
 
 Suggerimento: porta il bordo nello strato superiore, sopra il centro del suo
 secondo colore, e tienilo di fronte.
 
 Se il bianco guarda in alto:
 
-![Bordo davanti in alto con il bianco sopra](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&fc=ddddyddwdddddrddrddbddbdddddddwwwdwdddddoddodddddgddgd)
+![Bordo davanti in alto con il bianco sopra](diagrams/bordo-bianco-sopra.svg)
 
 | ![F2](icons/notation-F2.svg) |
 |:-:|
@@ -52,7 +50,7 @@ Se il bianco guarda in alto:
 
 Se il bianco guarda verso di te:
 
-![Bordo davanti in alto con il bianco di fronte](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&fc=ddddyddbdddddrddrddwddbdddddddwwwdwdddddoddodddddgddgd)
+![Bordo davanti in alto con il bianco di fronte](diagrams/bordo-bianco-fronte.svg)
 
 | ![U'](icons/notation-U'.svg) | ![R'](icons/notation-R'.svg) | ![F](icons/notation-F.svg) | ![R](icons/notation-R.svg) |
 |:-:|:-:|:-:|:-:|
@@ -64,7 +62,7 @@ Porta un angolo bianco nello strato superiore, esattamente sopra la sua
 destinazione, e tienilo **davanti a destra**. Ripeti la sequenza finché entra al
 suo posto con il bianco sotto (al massimo 5 volte):
 
-![Angolo bianco sopra la sua destinazione, davanti a destra](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&fc=ddddydddrwdddrddrrddbdbdbbdwwdwwwwwwddddodoooddddgdggg)
+![Angolo bianco sopra la sua destinazione, davanti a destra](diagrams/angolo-bianco.svg)
 
 | ![R](icons/notation-R.svg) | ![U](icons/notation-U.svg) | ![R'](icons/notation-R'.svg) | ![U'](icons/notation-U'.svg) |
 |:-:|:-:|:-:|:-:|
@@ -75,7 +73,7 @@ per estrarlo.
 
 Obiettivo, il primo strato completo (cubo capovolto):
 
-![Primo strato completato](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&fc=wwwwwwwwwrrrdrddddgggdgddddddddyddddooododdddbbbdbdddd)
+![Primo strato completato](diagrams/primo-strato.svg)
 
 ## 3. Secondo strato: il *Carpiato*
 
@@ -85,7 +83,7 @@ per averlo di fronte. Ora guarda il colore che ha sopra.
 
 ### Carpiato a destra (il colore sopra è quello del centro destro)
 
-![Bordo blu e rosso da inserire a destra](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&fc=ddddyddrdddddrrrrrdbdbbdbbbwwwwwwwwwdddoooooodddgggggg)
+![Bordo blu e rosso da inserire a destra](diagrams/carpiato-destra.svg)
 
 | ![U](icons/notation-U.svg) | ![R](icons/notation-R.svg) | ![U'](icons/notation-U'.svg) | ![R'](icons/notation-R'.svg) | ![U'](icons/notation-U'.svg) | ![F'](icons/notation-F'.svg) | ![U](icons/notation-U.svg) | ![F](icons/notation-F.svg) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -93,7 +91,7 @@ per averlo di fronte. Ora guarda il colore che ha sopra.
 
 ### Carpiato a sinistra (il colore sopra è quello del centro sinistro)
 
-![Bordo blu e arancione da inserire a sinistra](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&fc=ddddyddoddddrrrrrrdbddbbbbbwwwwwwwwwdddoodooodddgggggg)
+![Bordo blu e arancione da inserire a sinistra](diagrams/carpiato-sinistra.svg)
 
 | ![U'](icons/notation-U'.svg) | ![L'](icons/notation-L'.svg) | ![U](icons/notation-U.svg) | ![L](icons/notation-L.svg) | ![U](icons/notation-U.svg) | ![F](icons/notation-F.svg) | ![U'](icons/notation-U'.svg) | ![F'](icons/notation-F'.svg) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -104,7 +102,7 @@ lato per estrarlo.
 
 Obiettivo, i primi due strati:
 
-![Primi due strati completati](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&fc=ddddydddddddrrrrrrdddbbbbbbwwwwwwwwwdddoooooodddgggggg)
+![Primi due strati completati](diagrams/due-strati.svg)
 
 ## 4. Croce gialla: la *Cassaforte*
 
@@ -117,7 +115,7 @@ in basso nello schema è quello di fronte a te.
 
 | Punto | Elle | Linea | Croce |
 |:-:|:-:|:-:|:-:|
-| ![Punto](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&view=plan&fc=ddddyddddddddddddddddddddddddddddddddddddddddddddddddd) | ![Elle](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&view=plan&fc=dydyyddddddddddddddddddddddddddddddddddddddddddddddddd) | ![Linea](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&view=plan&fc=dddyyydddddddddddddddddddddddddddddddddddddddddddddddd) | ![Croce](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&view=plan&fc=dydyyydydddddddddddddddddddddddddddddddddddddddddddddd) |
+| ![Punto](diagrams/croce-punto.svg) | ![Elle](diagrams/croce-elle.svg) | ![Linea](diagrams/croce-linea.svg) | ![Croce](diagrams/croce-gialla.svg) |
 | Esegui, ottieni la Elle | Tienila così, esegui, ottieni la Linea | Tienila orizzontale, esegui, ottieni la Croce | Fatto! |
 
 ## 5. Bordi gialli: *Tutto a sinistra*
@@ -134,7 +132,7 @@ coincidono con il centro:
 
 | Due vicini | Due opposti | Tutti e quattro |
 |:-:|:-:|:-:|
-| ![Bordi corretti dietro e a destra](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&view=plan&fc=dydyyydyddrdddddddddddddddddddddddddddddddddddgddddddd) | ![Bordi corretti davanti e dietro](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&view=plan&fc=dydyyydydddddddddddbddddddddddddddddddddddddddgddddddd) | ![Tutti i bordi corretti](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&view=plan&fc=dydyyydyddrddddddddbdddddddddddddddddoddddddddgddddddd) |
+| ![Bordi corretti dietro e a destra](diagrams/bordi-vicini.svg) | ![Bordi corretti davanti e dietro](diagrams/bordi-opposti.svg) | ![Tutti i bordi corretti](diagrams/bordi-tutti.svg) |
 
 | ![R](icons/notation-R.svg) | ![U](icons/notation-U.svg) | ![R'](icons/notation-R'.svg) | ![U](icons/notation-U.svg) | ![R](icons/notation-R.svg) | ![U2](icons/notation-U2.svg) | ![R'](icons/notation-R'.svg) | ![U](icons/notation-U.svg) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -147,7 +145,7 @@ vicini (anche se ruotato). Tienilo **davanti a destra** ed esegui l'algoritmo un
 o due volte, finché tutti gli angoli sono al loro posto. Se nessun angolo è
 giusto, eseguilo una volta e cerca di nuovo.
 
-![Angolo giallo al posto giusto davanti a destra](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&fc=dydyyydyyrrdrrrrrrdbbbbbbbbwwwwwwwwwdodoooooodgdgggggg)
+![Angolo giallo al posto giusto davanti a destra](diagrams/angolo-giallo-posizionato.svg)
 
 | ![U](icons/notation-U.svg) | ![R](icons/notation-R.svg) | ![U'](icons/notation-U'.svg) | ![L'](icons/notation-L'.svg) | ![U](icons/notation-U.svg) | ![R'](icons/notation-R'.svg) | ![U'](icons/notation-U'.svg) | ![L](icons/notation-L.svg) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -163,7 +161,7 @@ giusto, eseguilo una volta e cerca di nuovo.
 
 Esempio di angolo da orientare, davanti a destra:
 
-![Angolo giallo da orientare davanti a destra](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&fc=yygyyyyybyryrrrrrrbbrbbbbbbwwwwwwwwwooooooooorgggggggg)
+![Angolo giallo da orientare davanti a destra](diagrams/angolo-giallo-da-orientare.svg)
 
 | ![R'](icons/notation-R'.svg) | ![D'](icons/notation-D'.svg) | ![R](icons/notation-R.svg) | ![D](icons/notation-D.svg) |
 |:-:|:-:|:-:|:-:|
@@ -174,4 +172,4 @@ Esempio di angolo da orientare, davanti a destra:
 
 Cubo risolto:
 
-![Cubo risolto](https://cube.rider.biz/visualcube.php?fmt=svg&size=150&bg=t&fc=yyyyyyyyyrrrrrrrrrbbbbbbbbbwwwwwwwwwoooooooooggggggggg)
+![Cubo risolto](diagrams/risolto.svg)
