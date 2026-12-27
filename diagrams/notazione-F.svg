@@ -29,6 +29,6 @@
   <polygon points="-2.034,0.491 -1.486,0.853 -1.439,1.527 -1.972,1.155" fill="#44454d"/>
   <polygon points="-1.393,0.914 -0.800,1.306 -0.774,1.993 -1.349,1.590" fill="#44454d"/>
   <polygon points="-0.699,1.373 -0.055,1.799 -0.053,2.497 -0.676,2.061" fill="#44454d"/>
-  <path d="M-1.429 -1.281L0.418 -0.301L0.418 -0.301L0.375 2.015M0.116 1.908L0.375 2.015L0.637 1.559" fill="none" stroke="#fff" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M-1.429 -1.281L0.418 -0.301L0.418 -0.301L0.375 2.015M0.116 1.908L0.375 2.015L0.637 1.559" fill="none" stroke="#44454d" stroke-width="0.16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-1.566 -1.353L0.082 -0.479M-0.492 -0.479L0.082 -0.479L0.080 -0.776" fill="none" stroke="#44454d" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-1.566 -1.353L0.082 -0.479M-0.492 -0.479L0.082 -0.479L0.080 -0.776" fill="none" stroke="#fff" stroke-width="0.16" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

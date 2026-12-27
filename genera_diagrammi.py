@@ -141,32 +141,14 @@ ARROWS = {
     "mossa-U2": (2, [row_left(0.5)]),
 }
 
-# move: (facelets of U, R, F, arrow as two (face, points) stretches along the layer)
+# move: (facelets of U, R, F, face with the arrow, arrow path)
 NOTATION = {
-    "U": (
-        "mmmmmmmmm mmmssssss mmmssssss",
-        (("R", [(2.4, 0.5), (0, 0.5)]), ("F", [(3, 0.5), (0.4, 0.5)])),
-    ),
-    "D": (
-        "sssssssss ssssssmmm ssssssmmm",
-        (("F", [(0.6, 2.5), (3, 2.5)]), ("R", [(0, 2.5), (2.6, 2.5)])),
-    ),
-    "R": (
-        "ssmssmssm mmmmmmmmm ssmssmssm",
-        (("F", [(2.5, 2.4), (2.5, 0)]), ("U", [(2.5, 3), (2.5, 0.4)])),
-    ),
-    "L": (
-        "mssmssmss sssssssss mssmssmss",
-        (("U", [(0.5, 0.6), (0.5, 3)]), ("F", [(0.5, 0), (0.5, 2.6)])),
-    ),
-    "F": (
-        "ssssssmmm mssmssmss mmmmmmmmm",
-        (("U", [(0.6, 2.5), (3, 2.5)]), ("R", [(0.5, 0), (0.5, 2.6)])),
-    ),
-    "B": (
-        "mmmssssss ssmssmssm sssssssss",
-        (("R", [(2.5, 2.4), (2.5, 0)]), ("U", [(3, 0.5), (0.4, 0.5)])),
-    ),
+    "U": ("mmmmmmmmm mmmssssss mmmssssss", "F", [(2.6, 0.5), (0.4, 0.5)]),
+    "D": ("sssssssss ssssssmmm ssssssmmm", "F", [(0.4, 2.5), (2.6, 2.5)]),
+    "R": ("ssmssmssm mmmmmmmmm ssmssmssm", "F", [(2.5, 2.6), (2.5, 0.4)]),
+    "L": ("mssmssmss sssssssss mssmssmss", "F", [(0.5, 0.4), (0.5, 2.6)]),
+    "F": ("ssssssmmm mssmssmss mmmmmmmmm", "U", [(0.4, 2.5), (2.6, 2.5)]),
+    "B": ("mmmssssss ssmssmssm sssssssss", "U", [(2.6, 0.5), (0.4, 0.5)]),
 }
 
 # Visible faces: (top left corner, rightward step, downward step)
@@ -206,11 +188,8 @@ def quad(face, u0, v0, u1, v1):
     return on_face(face, ((u0, v0), (u1, v0), (u1, v1), (u0, v1)))
 
 
-def arrow(points, heads, face="F", lead=(), color="#000"):
-    """Draw a path on a face ending with one or two chevrons.
-
-    The projected points in lead, usually on another face, start the path.
-    """
+def arrow(points, heads, face="F", color="#000", halo="#fff"):
+    """Draw a path on a face ending with one or two chevrons."""
     (ax, ay), (bx, by) = points[-2:]
     length = ((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5
     dx, dy = (bx - ax) / length, (by - ay) / length
@@ -223,16 +202,14 @@ def arrow(points, heads, face="F", lead=(), color="#000"):
         ]
         lines.append([arms[0], (x, y), arms[1]])
     path = ""
-    for index, line in enumerate(lines):
-        projected = on_face(FACES[face], line)
-        if index == 0:
-            projected = [*lead, *projected]
-        path += "M" + "L".join(f"{x:.3f} {y:.3f}" for x, y in projected)
-    # A white halo keeps the arrow visible on every colour
+    for line in lines:
+        coords = [f"{x:.3f} {y:.3f}" for x, y in on_face(FACES[face], line)]
+        path += "M" + "L".join(coords)
+    # A contrasting halo keeps the arrow visible on every colour
     return "".join(
-        f'  <path d="{path}" fill="none" stroke="{color}" stroke-width="{width}" '
+        f'  <path d="{path}" fill="none" stroke="{stroke}" stroke-width="{width}" '
         'stroke-linecap="round" stroke-linejoin="round"/>\n'
-        for color, width in (("#fff", 0.3), (color, 0.16))
+        for stroke, width in ((halo, 0.3), (color, 0.16))
     )
 
 
@@ -295,10 +272,9 @@ def diagram(name):
 
 
 def notation_diagram(move):
-    facelets, ((first, start), (last, end)) = NOTATION[move]
+    facelets, face, path = NOTATION[move]
     box, body = view_3d(dict(zip("URF", facelets.split())), frame="#fff")
-    lead = on_face(FACES[first], start)
-    body += arrow(end, 1, face=last, lead=lead, color=MOVING)
+    body += arrow(path, 1, face, color="#fff", halo=MOVING)
     return svg(box, body)
 
 
