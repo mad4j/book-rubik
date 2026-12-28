@@ -21,7 +21,8 @@ https://cube.rider.biz/visualcube.php
 
 ## GitHub Pages
 
-The home page (`docs/index.html`) shows the notation image. To publish it, in
+The home page (`docs/index.html`) shows the notation image and uses
+`docs/favicon.svg` as its icon. To publish it, in
 *Settings → Pages* choose *Deploy from a branch*, branch `main`, folder `/docs`.
 
 ## Cube diagrams

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <!-- 3x3 stickers on a 3x3 square, skewed onto each visible face -->
+    <g id="face">
+      <path d="M.1.1h.8v.8h-.8zM1.1.1h.8v.8h-.8zM2.1.1h.8v.8h-.8zM.1 1.1h.8v.8h-.8zM1.1 1.1h.8v.8h-.8zM2.1 1.1h.8v.8h-.8zM.1 2.1h.8v.8h-.8zM1.1 2.1h.8v.8h-.8zM2.1 2.1h.8v.8h-.8z"/>
+    </g>
+  </defs>
+  <path d="M32 2 58 17V47L32 62 6 47V17Z" fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+  <use href="#face" fill="#fff" transform="matrix(8.667 5 -8.667 5 32 2)"/>
+  <use href="#face" fill="#00d800" transform="matrix(8.667 5 0 10 6 17)"/>
+  <use href="#face" fill="#e00" transform="matrix(8.667 -5 0 10 32 32)"/>
+</svg>
